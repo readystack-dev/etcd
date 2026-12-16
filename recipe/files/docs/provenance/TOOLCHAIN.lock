@@ -55,7 +55,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1558,
+  "chain_id": 1646,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -64,8 +64,8 @@
     },
     {
       "module": "golang.org/x/net",
-      "to": "v0.62.0",
-      "why": "precautionary HTTP/2 + proxy CVEs; apply per sub-module \u2014 finalize against the Scout verdict. Until 2026-11-02 this floor said `latest` and the vendor stage ran `go get golang.org/x/net@latest || true`, which took whatever was newest that day and went on if it failed; it is now the floor v0.62.0, the newest golang.org/x/net on the Go module proxy on 2026-11-02 (published 2026-10-27) and the version the live release (chain 742) was built with (its SBOM)."
+      "to": "v0.64.0",
+      "why": "GO-2026-7051, GO-2026-7052: golang.org/x/net v0.62.0 -> 0.64.0 (was v0.62.0)"
     },
     {
       "module": "go.opentelemetry.io/otel",
@@ -91,8 +91,8 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff",
-      "ref": "golang:1.26.12-bookworm",
+      "digest": "sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
+      "ref": "golang:1.27.5-bookworm",
       "role": "builder"
     },
     {
@@ -101,7 +101,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -122,7 +122,7 @@
       "GOTOOLCHAIN": "local",
       "GOWORK": "off"
     },
-    "builder_image": "golang:1.26.12-bookworm",
+    "builder_image": "golang:1.27.5-bookworm",
     "commit": "2e8a5c99e4982c8d4c521be15364ea4c5c68a489",
     "commit_epoch": 1795045155,
     "git_sha": "90b034a",
@@ -131,9 +131,9 @@
     "multi_module": true,
     "ref": "v3.7.4",
     "repo": "https://github.com/etcd-io/etcd",
-    "source_date_epoch": 1796826514,
+    "source_date_epoch": 1797415708,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v3.7.4-CE-ubuntu24.04-r3 was cut (2026-12-09T14:28:34Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 2e8a5c99e498, dated 2026-11-18T23:39:15Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release v3.7.4-CE-ubuntu24.04-r4 was cut (2026-12-16T10:08:28Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 2e8a5c99e498, dated 2026-11-18T23:39:15Z (source.commit_epoch).",
     "vendor_build": null
   },
   "version": "v3.7.4"

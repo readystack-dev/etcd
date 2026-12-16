@@ -1,14 +1,14 @@
 {
   "bases": [
     {
-      "digest": "sha256:e3f6547f673c938b5f12db74f18a76c619f4c424cdd2939a56fd8b49d18e169c",
-      "layout": "bases/golang_1.26.12-bookworm_3b99e9aac875.oci",
-      "ref": "golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff"
+      "digest": "sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4",
+      "layout": "bases/golang_1.27.5-bookworm_d4287285014a.oci",
+      "ref": "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f"
     },
     {
-      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
-      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
-      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
+      "digest": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+      "layout": "bases/ubuntu_24.04_71ce974fca84.oci",
+      "ref": "ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb"
     }
   ],
   "engine": {
@@ -21,8 +21,8 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796826514,
-    "tree_hash": "sha256:4c134b7cd7c67a4acb9451b9717801b072bc88336f199871947434ebad665e45"
+    "source_date_epoch": 1797415708,
+    "tree_hash": "sha256:48fc0225e0f972c99bcdbd7a6452539f7cd0e33831f7a5b8306a1f8bdb6f859d"
   },
   "probe": {
     "http_path": "/health",
@@ -34,8 +34,8 @@
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:85765ed16a20c97dbcf882c4d328bbee8038732d85be9b5b0b60e8760f40f0b9",
-    "image_manifest_digest": "sha256:78d11db8e819d9f8f96c4885c4d3db644e15e84d3a95f3ab6bd011d80f7732c2",
-    "name": "docker.io/readystack/etcd:v3.7.4-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:1bd3b7ee275ec21c7dfd8277ac54b7c45360f8d39cdbfcd9946a54575c6a202e",
+    "image_manifest_digest": "sha256:ddab03d9a05acadcf681f9634117a37a50c198c7a4a3c5ca907bbb86476432f9",
+    "name": "docker.io/readystack/etcd:v3.7.4-CE-ubuntu24.04-r4"
   }
 }
