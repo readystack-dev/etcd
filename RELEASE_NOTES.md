@@ -1,15 +1,15 @@
-# etcd v3.7.4 — ReadyStack release `v3.7.4-CE-ubuntu24.04-r4`
+# etcd v3.7.4 — ReadyStack release `v3.7.4-CE-ubuntu24.04-r5`
 
-Generated 2026-12-16 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-24 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/etcd:v3.7.4-CE-ubuntu24.04-r4` (linux/amd64). Index digest `sha256:5efa8ccafdb62eae7d67b75873040f217902636b7200a37899fbe9262f856e24` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:ddab03d9a05acadcf681f9634117a37a50c198c7a4a3c5ca907bbb86476432f9` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/etcd:v3.7.4-CE-ubuntu24.04-r5` (linux/amd64). Index digest `sha256:3c5ea4288f33fcf5bb0f1ec03d4efb4810f73587c64b47aaeb02713ab0a56c78` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:2b5dde37de81aeb6d814331617fd0c3f76bd8a5efcf084b62ecc15f2e74cf80c` [`TARGET_DIGEST.txt`].
 - **Upstream:** etcd v3.7.4 built from source at `v3.7.4` of https://github.com/etcd-io/etcd — upstream notes: https://github.com/etcd-io/etcd/releases/tag/v3.7.4 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** none (`FROM scratch`): a chiselled Ubuntu 24.04 runtime, the files Canonical's chisel cut from Ubuntu's own packages (`vendored/chisel/slices.txt`, `vendored/chisel/packages.tsv`); runtime user `etcd`.
 - **Build:** `source-rebuild-go`, compiled offline with `--network=none`.
-- **Supersedes:** ReadyStack release `v3.7.4-CE-ubuntu24.04-r3`.
+- **Supersedes:** ReadyStack release `v3.7.4-CE-ubuntu24.04-r4`.
 
 ## What changed in this release
 
@@ -20,20 +20,20 @@ Generated 2026-12-16 from this release's build records and strategy. Statements 
   - `go.opentelemetry.io/otel` at least `v1.43.0`: not raised, upstream already pins `v1.45.0` (shipped: `v1.45.0`)
   - `go.opentelemetry.io/otel/sdk` at least `v1.43.0`: not raised, upstream already pins `v1.45.0` (shipped: `v1.45.0`)
   - `google.golang.org/grpc` at least `v1.83.2`: not raised, upstream already pins `v1.83.2` (shipped: `v1.83.2`)
-- etcd v3.7.4 is unchanged from the release this supersedes (v3.7.4-CE-ubuntu24.04-r3); this release rebuilds it. Changes: golang.org/x/net moves from v0.62.0 to 0.64.0 (GO-2026-7051, GO-2026-7052); stdlib moves from 1.26.12 to 1.27.5 (CVE-2026-97050). Settings, ports and data volumes are those of v3.7.4-CE-ubuntu24.04-r3: replace the container with this image on the same volumes.
+- etcd v3.7.4 is unchanged from the release this supersedes (v3.7.4-CE-ubuntu24.04-r4); this release rebuilds it. Changes: libc6 moves from 2.39-0ubuntu8.13 to 2.39-0ubuntu8.14 (CVE-2026-146837, UBUNTU-CVE-2026-146837, UBUNTU-CVE-2026-146838, UBUNTU-CVE-2026-148716, ...). Settings, ports and data volumes are those of v3.7.4-CE-ubuntu24.04-r4: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-16)
+## Security status at release (measured 2026-12-24)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `etcd` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/etcd:v3.7.4-CE-ubuntu24.04-r4` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/etcd:v3.7.4-CE-ubuntu24.04-r5` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 - **Before exposing this service:** Client traffic on port 2379 is plain HTTP without TLS: passwords and data cross the network in clear text. Keep the port on a private network, or configure TLS with --cert-file/--key-file and https:// URLs.
 - **Before exposing this service:** /metrics on port 2379 answers without credentials, and --listen-metrics-urls does not change that (it adds a second address that also serves /metrics); /livez, /readyz, /debug/vars (etcd's full command line, raft status and memory statistics) and `etcdctl auth status` need no credentials either. Keep port 2379 on a private network if that matters to you.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:ddab03d9a05acadcf681f9634117a37a50c198c7a4a3c5ca907bbb86476432f9`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:2b5dde37de81aeb6d814331617fd0c3f76bd8a5efcf084b62ecc15f2e74cf80c`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -42,7 +42,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:ddab03d
 
 ## Known issues
 
-- **medium** (upstream): etcd serves /metrics on the client port without authentication, and --listen-metrics-urls does not move it off that port (https://github.com/etcd-io/etcd/issues/20580) [`RSD-etcd-f5fd746d43`] (carried from `v3.7.2-CE-ubuntu24.04-r1`, recorded there as `RSD-etcd-a36504ed8d`)
+- **medium** (upstream): etcd serves /metrics on the client port without authentication, and --listen-metrics-urls does not move it off that port (https://github.com/etcd-io/etcd/issues/20580) [`RSD-etcd-f6d9ae99a2`] (carried from `v3.7.2-CE-ubuntu24.04-r1`, recorded there as `RSD-etcd-a36504ed8d`)
 
 ## Defects fixed
 
@@ -53,7 +53,7 @@ Rebuilds offline from this archive to the identical image digest `sha256:ddab03d
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/etcd:v3.7.4-CE-ubuntu24.04-r4
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/etcd:v3.7.4-CE-ubuntu24.04-r5
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.

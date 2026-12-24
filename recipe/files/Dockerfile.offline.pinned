@@ -3,19 +3,19 @@
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_etcd
 COPY vendored/etcd-src/ /src/
 WORKDIR /src/server
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415708
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798104560
 RUN go build -trimpath -ldflags='-s -w -X=go.etcd.io/etcd/api/v3/version.GitSHA=2e8a5c9' -o /etcd . && /etcd --version && \
     { readelf -lW /etcd | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /etcd | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /etcd.needs
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_etcdctl
 COPY vendored/etcd-src/ /src/
 WORKDIR /src/etcdctl
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415708
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798104560
 RUN go build -trimpath -ldflags='-s -w -X=go.etcd.io/etcd/api/v3/version.GitSHA=2e8a5c9' -o /etcdctl . && /etcdctl version && \
     { readelf -lW /etcdctl | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /etcdctl | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /etcdctl.needs
 FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS build_etcdutl
 COPY vendored/etcd-src/ /src/
 WORKDIR /src/etcdutl
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415708
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798104560
 RUN go build -trimpath -ldflags='-s -w -X=go.etcd.io/etcd/api/v3/version.GitSHA=2e8a5c9' -o /etcdutl . && /etcdutl version && \
     { readelf -lW /etcdutl | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /etcdutl | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /etcdutl.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
@@ -23,11 +23,11 @@ FROM golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1797415708
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798104560
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
-ARG SOURCE_DATE_EPOCH=1797415708
+ARG SOURCE_DATE_EPOCH=1798104560
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'etcd:x:999:999::/var/lib/etcd:/bin/sh\n' >> /rootfs/etc/passwd && printf 'etcd:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/var/lib/etcd /rootfs/data && chown -R 999:999 /rootfs/var/lib/etcd /rootfs/data
@@ -52,11 +52,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1797415708
+ARG SOURCE_DATE_EPOCH=1798104560
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.title="etcd"
-LABEL org.opencontainers.image.version="v3.7.4-CE-ubuntu24.04-r4"
+LABEL org.opencontainers.image.version="v3.7.4-CE-ubuntu24.04-r5"
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/etcd"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
